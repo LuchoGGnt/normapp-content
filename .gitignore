@@ -1,0 +1,9 @@
+# Nunca al repositorio: el PDF, las claves, el modelo y lo generado
+*.pdf
+claves/
+modelo/
+salida/
+datos-locales/
+__pycache__/
+.venv/
+*.pem

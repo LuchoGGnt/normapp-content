@@ -1,0 +1,51 @@
+epp	equipo proteccion personal|casco|guantes|botas|lentes|arnes|respirador|proteccion auditiva|chaleco
+arnes	epp|trabajo altura|linea vida|mosqueton
+respirador	mascara|polvo silice|gases|epp respiratorio
+iperc	identificacion peligros|evaluacion riesgos|medidas control|peligro riesgo|matriz riesgo
+pets	procedimiento escrito trabajo seguro|estandar procedimiento|instructivo trabajo
+acr	analisis causa raiz|investigacion accidente|causalidad
+arst	analisis riesgo superior|permiso trabajo
+monitoreo	vigilancia|medicion|control ambiental|higiene ocupacional
+sctr	seguro complementario trabajo riesgo
+ssoma	seguridad salud medio ambiente
+sso	seguridad salud ocupacional
+comite	comite seguridad salud|csso|representante trabajadores
+supervisor	ingeniero seguridad|responsable seguridad|vigilancia
+accidente	incidente|evento no deseado|lesion|fatalidad|muerte|herido
+incidente	accidente|casi accidente|evento peligroso|incidente peligroso
+emergencia	evacuacion|rescate|brigada|simulacro|alarma
+explosivos	voladura|blasteo|detonacion|anfo|amonal|detonador|polvorin|disparo|mecha|fulminante
+voladura	explosivos|disparo|tronadura|detonacion|anfo|blasteo
+polvorin	almacenamiento explosivos|deposito explosivos|magazine
+disparo	voladura|detonacion|encendido|fuego
+ventilacion	ventilacion mina|aire fresco|aire viciado|ventilador|ducto|gases
+chimenea	labor subterranea|galeria vertical|raise|pique
+galeria	labor subterranea|tunel|crucero|acceso subterraneo
+pique	chimenea|pozo vertical|shaft|extraccion
+rampa	acceso subterraneo|via principal|galeria inclinada
+crucero	galeria transversal|labor horizontal|acceso
+echadero	ore pass|paso mineral|vaciado mineral
+sostenimiento	perno|malla|shotcrete|cuadro madera|estabilidad|geomecanica
+frente	frente trabajo|frente avance|labor activa
+tajeo	tajo subterraneo|labor explotacion|camara
+tajo	tajo abierto|mina cielo abierto|cantera|pit
+acarreo	transporte mineral|volquete|dumper|camion minero
+carguio	cargador frontal|pala|excavadora|scooptram
+relave	deposito relave|relaves|pasta|presa relaves
+desmonte	botadero|deposito desmonte|escombrera
+lixiviacion	pad lixiviacion|pila lixiviacion|heap leach
+izaje	izamiento|winche|grua|polipasto|eslingas|carga suspendida
+winche	izaje|malacate|extraccion|pozo
+scooptram	scoop|cargador subterraneo|lhd
+locomotora	ferrocarril minero|riel|transporte subterraneo
+jumbo	perforadora|perforacion subterranea|drill jumbo
+ruido	exposicion ruido|proteccion auditiva|decibeles|oidos
+polvo	material particulado|silice|silicosis|polvo respirable
+vibracion	vibraciones|exposicion vibracion|mano brazo
+radiacion	radiacion ionizante|rayos x|radiacion no ionizante
+iluminacion	luz|luxes|alumbrado|visibilidad
+gases	monoxido|metano|oxigeno|atmosfera|ventilacion
+ergonomia	disergonomico|postura|carga postural|esfuerzo
+chancado	chancadora|trituracion|quijada
+molienda	molino|bolas|sag|procesamiento
+flotacion	reagentes|espuma|concentrado
