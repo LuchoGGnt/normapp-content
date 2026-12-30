@@ -2,11 +2,11 @@ name: Publicar paquete
 
 on:
   workflow_dispatch:
-  inputs:
-    solo_renovar:
-      description: "Solo renovar el manifest de la versión ya publicada"
-      type: boolean
-      default: false
+    inputs:
+      solo_renovar:
+        description: "Solo renovar el manifest de la versión ya publicada"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.11.19"
-            - run: uv sync --locked
+      - run: uv sync --locked
       - run: uv run pytest -q
       - run: uv run python -m contenido.descargar
       - run: uv run python -m contenido reglamento.pdf --sin-firmar
