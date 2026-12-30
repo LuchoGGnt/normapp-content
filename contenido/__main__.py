@@ -19,7 +19,10 @@ def leer_opciones(argumentos: list[str]) -> argparse.Namespace:
     p.add_argument("--salida", type=Path, default=RAIZ / "salida")
     p.add_argument("--clave", type=Path, default=RAIZ / "claves" / "desarrollo.pem")
     p.add_argument("--registrar-claves", action="store_true")
+    p.add_argument("--crear-clave", action="store_true", help="clave de PRUEBA nueva")
+    p.add_argument("--sin-firmar", action="store_true", help="la firma va en otro paso")
     return p.parse_args(argumentos)
+
 
 
 def leer_norma(pdf: Path, decretos: list[dict]) -> estructura.Norma:
@@ -35,8 +38,17 @@ def leer_norma(pdf: Path, decretos: list[dict]) -> estructura.Norma:
     return norma
 
 
+def comprobar_clave(opciones: argparse.Namespace) -> None:
+    """Se detiene antes de empezar si no habrá con qué firmar."""
+    if opciones.sin_firmar or opciones.crear_clave or opciones.clave.exists():
+        return
+    raise SystemExit(f"No hay clave en {opciones.clave}. Para una de PRUEBA: --crear-clave")
+
+
 def main(argumentos: list[str]) -> None:
     opciones = leer_opciones(argumentos)
+    comprobar_clave(opciones)
+
     datos = RAIZ / "datos"
     decretos = registro.cargar_decretos(datos / "modificatorias.json")
     norma = leer_norma(opciones.pdf, decretos)
@@ -56,18 +68,25 @@ def main(argumentos: list[str]) -> None:
         destino, norma, claves, decretos, sinonimos, Modelo(opciones.modelo)
     )
     print(f"{destino}: {trozos} trozos, {destino.stat().st_size:,} bytes")
-    _firmar(destino, opciones.clave)
+    _sellar(destino, opciones)
 
 
-def _firmar(destino: Path, ruta_clave: Path) -> None:
-    if not ruta_clave.exists():
+
+def _sellar(destino: Path, opciones: argparse.Namespace) -> None:
+    if opciones.sin_firmar:
+        destino.with_suffix(".firma.json").unlink(missing_ok=True)
+        print("Sin firmar: la firma la pone la publicación.")
+    else:
+        _firmar(destino, opciones.clave, opciones.crear_clave)
+
+
+def _firmar(destino: Path, ruta_clave: Path, crear: bool) -> None:
+    if crear and not ruta_clave.exists():
         firma.crear_clave(ruta_clave)
         print(f"Clave de DESARROLLO creada en {ruta_clave}")
     clave = firma.cargar_clave(ruta_clave)
-    archivo = firma.firmar(destino, clave, "desarrollo")
-    publica = firma.publica_en_base64(clave)
-    firma.verificar(destino, archivo, publica)
-    print(f"Firmado y verificado: {archivo}\nClave pública: {publica}")
+    archivo = firma.firmar(destino, clave, config.KEY_ID)
+
 
 
 if __name__ == "__main__":

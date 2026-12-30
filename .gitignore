@@ -4,6 +4,7 @@ claves/
 modelo/
 salida/
 datos-locales/
+sitio/
 __pycache__/
 .venv/
 *.pem
