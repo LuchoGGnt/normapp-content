@@ -21,3 +21,24 @@ MODELO_ID = "e5-small-int8"
 DIMENSIONES = 384
 MAX_TOKENS = 512
 COBERTURA = "Artículos 1 a 423. Sin anexos ni disposiciones complementarias."
+
+# Nombre de la clave con la que se firma. La de producción tendrá otro.
+KEY_ID = "desarrollo"
+
+MIN_APP_VERSION = "0.1.0"  # la versión de la app que ya entiende el esquema 2
+DIAS_DE_VALIDEZ = 180  # cuánto se puede confiar en un manifest
+ETIQUETA = f"paquete-v{PACK_VERSION}"  # nombre de la release en GitHub
+URL_PAQUETE = (
+    "https://github.com/LuchoGGnt/normapp-content/releases/download/"
+    f"{ETIQUETA}/paquete.sqlite"
+)
+URL_PUBLICA = "https://luchoggnt.github.io/normapp-content"
+
+MODELO_URL = (
+    "https://huggingface.co/Xenova/multilingual-e5-small/resolve/"
+    "761b726dd34fb83930e26aab4e9ac3899aa1fa78/"
+)
+MODELO_ARCHIVOS = {
+    "onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+}

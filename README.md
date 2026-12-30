@@ -36,7 +36,7 @@ uv run pytest -q
 uv run python -m contenido ruta\al\reglamento.pdf
 ```
 
-El resultado queda en `salida/`. Si no existe `claves/desarrollo.pem`, se crea una clave de prueba. Las carpetas `claves/`, `modelo/` y `salida/` nunca se suben al repositorio.
+El resultado queda en `salida/`. Si no existe `claves/desarrollo.pem`, el programa se detiene; para crear una clave de prueba, añade `--crear-clave`. Las carpetas `claves/`, `modelo/` y `salida/` nunca se suben al repositorio.
 
 ## Fuente del texto
 
