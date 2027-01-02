@@ -38,6 +38,12 @@ uv run python -m contenido ruta\al\reglamento.pdf
 
 El resultado queda en `salida/`. Si no existe `claves/desarrollo.pem`, el programa se detiene; para crear una clave de prueba, añade `--crear-clave`. Las carpetas `claves/`, `modelo/` y `salida/` nunca se suben al repositorio.
 
+## Fuente del texto## Publicación
+
+El *workflow* **Publicar paquete** se lanza a mano y exige aprobación antes de firmar. Deja el paquete en las *releases* y el [manifest](https://luchoggnt.github.io/normapp-content/manifest.json) firmado en GitHub Pages. Para comprobar lo publicado:
+
+    uv run python -m contenido.comprobar
+
 ## Fuente del texto
 
 El texto del reglamento **no es obra de este proyecto** y la licencia del código no lo cubre. Según la nota de la propia publicación, es de libre distribución citando la fuente así:
